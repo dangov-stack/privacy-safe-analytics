@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consent banner demo</title>
+<style>
+ body{font-family:system-ui,Arial,sans-serif;margin:0;padding:24px;color:#152A37;background:#fff}
+ #cc-banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:620px;background:#fff;border:1px solid #C9D3D8;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.15);padding:16px;font-size:14px}
+ #cc-banner label{margin-right:10px} .cc-buttons{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+ #cc-banner button{font:inherit;padding:8px 12px;border-radius:8px;border:1.5px solid #152A37;background:#fff;cursor:pointer}
+ pre{background:#F2F6F8;padding:12px;border-radius:8px;white-space:pre-wrap}
+</style></head>
+<body>
+<h1>Consent banner demo</h1>
+<p>Choose an option in the banner. The <code>dataLayer</code> push it makes is shown below. <a href="#" onclick="openCookieSettings();return false">Cookie settings</a></p>
+<pre id="log">(nothing pushed yet)</pre>
+<script>
+ window.dataLayer = window.dataLayer || [];
+ var _push = window.dataLayer.push.bind(window.dataLayer);
+ window.dataLayer.push = function(x){ document.getElementById('log').textContent = JSON.stringify(x, null, 2); return _push(x); };
+</script>
+<script src="consent.js"></script>
+</body></html>

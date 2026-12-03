@@ -1,0 +1,8 @@
+{
+  "name": "privacy-safe-analytics",
+  "version": "1.0.0",
+  "description": "Consent banner that only reports choices to the dataLayer, plus a URL redactor that keeps attribution.",
+  "main": "redact-url.js",
+  "scripts": { "test": "node --test test/redact-url.test.js" },
+  "license": "MIT"
+}
